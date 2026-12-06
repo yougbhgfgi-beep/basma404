@@ -677,7 +677,7 @@
     let gestureUnlocked = false;
 
     function unlockMusicFromGesture(event) {
-      if (gestureUnlocked || gestureAttempt) return;
+      if (gestureUnlocked || MusicEngineStart || gestureAttempt) return;
       if (event && event.target && event.target.closest && event.target.closest("#soundToggle, #cassettePlay")) return;
 
       try {
