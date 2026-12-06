@@ -257,7 +257,7 @@
       if (unlocked) return;
       const value = (input.value || "").trim().toLowerCase();
       if (!value) {
-        msg.textContent = "اكتب أي حاجة يا حبيبي… بس متسيبش الخانة فاضية 😅";
+        msg.textContent = "اكتبي أي حاجة يا دنيا… بس متسيبيش الخانة فاضية 😅";
         input.focus();
         return;
       }
@@ -317,7 +317,7 @@
     if (!gift) return;
     let opened = false;
     const tag = $("#giftTag");
-    if (tag) tag.textContent = "To: " + cfg.gift.to;
+    if (tag) tag.textContent = "إلى " + cfg.gift.to;
 
     function open() {
       if (opened) return;
@@ -1035,14 +1035,14 @@
     const messages =
       cfg.teddy.messages && cfg.teddy.messages.length
         ? cfg.teddy.messages
-        : [cfg.teddy.message || "أنا مش غيران… خليك معايا ❤️"];
+        : [cfg.teddy.message || "أنا مش غيران… خليكي معايا ❤️"];
     let index = 0;
 
     btn.addEventListener("click", () => {
       msg.textContent = messages[index % messages.length];
       index++;
       wrap.classList.add("is-talking");
-      hint.textContent = "دوس تاني… عنده كلام كتير 😄";
+      hint.textContent = "دوسي تاني… عنده كلام كتير 😄";
       fx.burstAt(btn, 16, 1);
     });
   }

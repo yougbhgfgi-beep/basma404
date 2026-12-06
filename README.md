@@ -1,13 +1,13 @@
 # PINK LOVE — OUR LITTLE WORLD
 
-تجربة رومانسية تفاعلية بالعربي (RTL) — من تصميم **Basma Design**.
+تجربة رومانسية تفاعلية بالعربي (RTL) — من تصميم **Shifo Design**.
 الموقع مبني بـ HTML + CSS + JavaScript فقط، من غير أي build tools أو مكتبات خارجية.
 
 ## الرابط المباشر
 
 **<https://yougbhgfgi-beep.github.io/basma404/>**
 
-الموقع منشور على GitHub Pages من فرع `main`، وصورة المعاينة الخاصة باللينك موجودة في `assets/og-cover.jpg`.
+الموقع منشور على GitHub Pages من فرع `main`، وصورة المعاينة الخاصة باللينك موجودة في `assets/og-cover-donia.jpg`.
 
 ---
 
@@ -142,4 +142,4 @@ artist: "اسم الفنان",
 
 ---
 
-صنع بحب — **Basma Design** ♡
+صنع بحب — **Shifo Design** ♡

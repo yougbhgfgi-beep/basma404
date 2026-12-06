@@ -848,9 +848,9 @@
   background: linear-gradient(160deg, #fffdfe, #fbeaf1);
   border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 4px 12px 12px 12px;
-  font-family: var(--latin);
+  font-family: var(--sans);
   font-size: 0.95rem;
-  font-style: italic;
+  font-style: normal;
   color: var(--deep-rose);
   box-shadow: 0 14px 26px -14px rgba(97, 44, 60, 0.4);
   transform: rotate(-7deg);
