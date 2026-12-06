@@ -677,24 +677,28 @@
     let gestureUnlocked = false;
 
     function unlockMusicFromGesture(event) {
-      if (gestureUnlocked || window.MusicEngine.isPlaying || gestureAttempt) return;
+      if (gestureUnlocked || gestureAttempt) return;
       if (event && event.target && event.target.closest && event.target.closest("#soundToggle, #cassettePlay")) return;
 
-      gestureAttempt = Promise.resolve(window.MusicEngine.play())
-        .then((ok) => {
-          gestureAttempt = null;
-          if (!ok) return false;
-          gestureUnlocked = true;
-          markMusicStarted();
-          gestureEvents.forEach((name) => {
-            document.removeEventListener(name, unlockMusicFromGesture, true);
+      try {
+        gestureAttempt = Promise.resolve(window.MusicEngine.play())
+          .then((ok) => {
+            gestureAttempt = null;
+            if (!ok) return false;
+            gestureUnlocked = true;
+            markMusicStarted();
+            gestureEvents.forEach((name) => {
+              document.removeEventListener(name, unlockMusicFromGesture, true);
+            });
+            return true;
+          })
+          .catch(() => {
+            gestureAttempt = null;
+            return false;
           });
-          return true;
-        })
-        .catch(() => {
-          gestureAttempt = null;
-          return false;
-        });
+      } catch (err) {
+        gestureAttempt = null;
+      }
     }
 
     const gestureEvents = ["pointerdown", "touchstart", "keydown", "click"];
@@ -703,16 +707,20 @@
     });
 
     // Best effort: if the browser already trusts this page, play right away.
-    Promise.resolve(window.MusicEngine.play())
-      .then((ok) => {
-        if (!ok) return;
-        gestureUnlocked = true;
-        markMusicStarted();
-        gestureEvents.forEach((name) => {
-          document.removeEventListener(name, unlockMusicFromGesture, true);
-        });
-      })
-      .catch(() => {});
+    try {
+      Promise.resolve(window.MusicEngine.play())
+        .then((ok) => {
+          if (!ok) return;
+          gestureUnlocked = true;
+          markMusicStarted();
+          gestureEvents.forEach((name) => {
+            document.removeEventListener(name, unlockMusicFromGesture, true);
+          });
+        })
+        .catch(() => {});
+    } catch (err) {
+      /* the first gesture will start it */
+    }
   }
 
   /* ==========================================================

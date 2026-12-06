@@ -51,6 +51,7 @@ window.MusicEngine = (function () {
   let nextBarTime = 0;
   let barIndex = 0;
   let timer = null;
+  let playToken = 0;
 
   function build() {
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -244,9 +245,18 @@ window.MusicEngine = (function () {
   function play() {
     if (audioUrl) {
       if (!audio) return Promise.resolve(false);
+      const token = ++playToken;
       playing = true;
-      return audio.play().then(() => true).catch(() => {
+      let attempt;
+      try {
+        attempt = audio.play();
+      } catch (err) {
         playing = false;
+        return Promise.resolve(false);
+      }
+      return attempt.then(() => true).catch(() => {
+        // Ignore a stale blocked attempt if a newer play() already won.
+        if (token === playToken) playing = false;
         return false;
       });
     }
@@ -255,6 +265,7 @@ window.MusicEngine = (function () {
 
   function pause() {
     if (audioUrl) {
+      playToken++;
       if (audio) audio.pause();
       playing = false;
       return;
