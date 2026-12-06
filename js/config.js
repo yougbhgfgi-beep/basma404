@@ -39,12 +39,12 @@ window.CONFIG = {
 
   /* ---------- شاشة كلمة السر ---------- */
   password: {
-    value: "love",
+    value: "LOVE1",
     kicker: "SECRET GARDEN",
     title: "في عالمنا الصغير…",
     subtitle: "لازم تعرفي كلمة السر",
     hint: "تلميح: أسهل كلمة في الدنيا… وهي اللي بينا ❤️",
-    hintReveal: "كلمة السر هي: love — أهو قلتها، بس متقوليهاش لحد 😌",
+    hintReveal: "كلمة السر هي: LOVE1 — أهو قلتها، بس متقوليهاش لحد 😌",
     placeholder: "اكتبي كلمة السر هنا…",
     submitLabel: "افتحي قلبي",
     forgotLabel: "نسيتي كلمة السر؟",

@@ -22,7 +22,7 @@ python -m http.server 5173
 
 وبعدها افتح: <http://127.0.0.1:5173/>
 
-> كلمة السر الافتراضية: **love** (تقدر تغيّرها من ملف الإعدادات).
+> كلمة السر الافتراضية: **LOVE1** (تقدر تغيّرها من ملف الإعدادات).
 
 ---
 
@@ -49,7 +49,7 @@ python -m http.server 5173
 
 - **الأسماء:** `couple.first` و `couple.second` (وكذلك النسخة اللاتينية).
 - **تاريخ بداية الحكاية:** `couple.relationshipStart` بصيغة `YYYY-MM-DDTHH:MM:SS`.
-- **كلمة السر:** `password.value` (الافتراضي `love`)، ومعاها نصوص التلميح والرسائل.
+- **كلمة السر:** `password.value` (الافتراضي `LOVE1`)، ومعاها نصوص التلميح والرسائل.
 - **الرسالة:** `letter.paragraphs` و `letter.signatureName`.
 - **الذكريات:** `memories.items` — لكل ذكرى صورة وعنوان وتاريخ ونص.
 - **خريطة الحكاية:** `journey.stations`.
