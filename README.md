@@ -3,6 +3,12 @@
 تجربة رومانسية تفاعلية بالعربي (RTL) — من تصميم **Basma Design**.
 الموقع مبني بـ HTML + CSS + JavaScript فقط، من غير أي build tools أو مكتبات خارجية.
 
+## الرابط المباشر
+
+**<https://yougbhgfgi-beep.github.io/basma404/>**
+
+الموقع منشور على GitHub Pages من فرع `main`، وصورة المعاينة الخاصة باللينك موجودة في `assets/og-cover.jpg`.
+
 ---
 
 ## تشغيل الموقع

@@ -701,7 +701,7 @@
       }
     }
 
-    const gestureEvents = ["pointerdown", "touchstart", "keydown", "click"];
+    const gestureEvents = ["pointerdown", "mousedown", "touchstart", "touchend", "keydown", "click"];
     gestureEvents.forEach((name) => {
       document.addEventListener(name, unlockMusicFromGesture, { capture: true, passive: true });
     });
